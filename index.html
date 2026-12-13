@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>優待マネージャー</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="apple-touch-icon"
+      href="icons/icon-512.png">
+
+<meta name="theme-color"
+content="#ffffff">
+
+<meta
+name="apple-mobile-web-app-capable"
+content="yes">
+
+<meta
+name="apple-mobile-web-app-status-bar-style"
+content="default">
+
+</head>
+
+<body>
+
+<header class="header">
+
+<h1>🎁 優待マネージャー</h1>
+
+</header>
+
+<!-- ホーム -->
+
+<section id="homePage">
+
+<div class="summaryCard">
+
+<div class="summaryTitle">
+
+保有優待総額
+
+</div>
+
+<div id="totalAmount"
+class="summaryValue">
+
+¥0
+
+</div>
+
+</div>
+
+<button
+class="primaryBtn"
+id="addBtn">
+
+＋優待追加
+
+</button>
+
+<div id="benefitList">
+
+</div>
+
+</section>
+
+<!-- 詳細画面 -->
+
+<section
+id="detailPage"
+class="hidden">
+
+<button
+class="backBtn">
+
+← 戻る
+
+</button>
+
+<div id="detailContent">
+
+</div>
+
+</section>
+
+<!-- 追加画面 -->
+
+<section
+id="addPage"
+class="hidden">
+
+<h2>優待追加</h2>
+
+<label>
+
+銘柄名
+
+<input
+id="company">
+
+</label>
+
+<label>
+
+優待名
+
+<input
+id="benefitName">
+
+</label>
+
+<label>
+
+管理方式
+
+<select id="type">
+
+<option value="amount">
+金額
+</option>
+
+<option value="count">
+枚数
+</option>
+
+</select>
+
+</label>
+
+<label>
+
+初期値
+
+<input
+id="initialValue"
+type="number">
+
+</label>
+
+<label>
+
+利用期限
+
+<input
+id="expiry"
+type="date">
+
+</label>
+
+<label>
+
+公式URL
+
+<input
+id="url">
+
+</label>
+
+<label>
+
+メモ
+
+<textarea
+id="memo">
+
+</textarea>
+
+</label>
+
+<button
+id="saveBenefit">
+
+保存
+
+</button>
+
+</section>
+
+<!-- 編集画面 -->
+
+<section
+id="editPage"
+class="hidden">
+
+<button
+class="backBtn">
+
+← 戻る
+
+</button>
+
+<h2>優待編集</h2>
+
+<input
+id="editCompany">
+
+<input
+id="editBenefit">
+
+<select id="editType">
+
+<option value="amount">
+金額
+</option>
+
+<option value="count">
+枚数
+</option>
+
+</select>
+
+<input
+id="editBalance"
+type="number">
+
+<input
+id="editExpiry"
+type="date">
+
+<input
+id="editUrl">
+
+<textarea
+id="editMemo">
+
+</textarea>
+
+<button
+id="updateBtn">
+
+更新
+
+</button>
+
+<button
+id="deleteBtn"
+class="dangerBtn">
+
+削除
+
+</button>
+
+</section>
+
+<!-- アーカイブ -->
+
+<section
+id="archivePage"
+class="hidden">
+
+<h2>アーカイブ</h2>
+
+<div id="archiveList">
+
+</div>
+
+</section>
+
+<!-- 設定 -->
+
+<section
+id="settingsPage"
+class="hidden">
+
+<h2>設定</h2>
+
+<button
+id="exportBtn">
+
+CSVバックアップ
+
+</button>
+
+<h3>CSV復元</h3>
+
+<input
+type="file"
+id="importFile"
+accept=".csv">
+
+<button
+id="enableNotification">
+
+通知を有効化
+
+</button>
+
+<hr>
+
+<button
+id="jsonExportBtn">
+
+JSONバックアップ
+
+</button>
+
+<br><br>
+
+<h3>JSON復元</h3>
+
+<input
+type="file"
+id="jsonImportFile"
+accept=".json">
+
+</section>
+
+<!-- 下部メニュー -->
+
+<nav class="tabBar">
+
+<button
+data-page="homePage">
+
+🏠
+
+<div>ホーム</div>
+
+</button>
+
+<button
+data-page="archivePage">
+
+📦
+
+<div>アーカイブ</div>
+
+</button>
+
+<button
+data-page="settingsPage">
+
+⚙️
+
+<div>設定</div>
+
+</button>
+
+</nav>
+
+<!-- 削除確認 -->
+
+<div
+id="confirmModal"
+class="modal hidden">
+
+<div class="modalCard">
+
+<h3>
+
+削除確認
+
+</h3>
+
+<p>
+
+この優待を削除しますか？
+
+</p>
+
+<div class="modalBtns">
+
+<button
+id="cancelDelete">
+
+キャンセル
+
+</button>
+
+<button
+id="confirmDelete"
+class="dangerBtn">
+
+削除
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

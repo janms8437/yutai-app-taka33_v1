@@ -1,0 +1,687 @@
+/* ==================================
+   優待マネージャー
+   Apple Style UI
+================================== */
+
+:root{
+
+    --ios-blue:#007AFF;
+    --ios-green:#34C759;
+    --ios-red:#FF3B30;
+    --ios-orange:#FF9500;
+
+    --bg:#F2F2F7;
+    --card:#FFFFFF;
+    --text:#1C1C1E;
+    --sub:#8E8E93;
+    --border:#E5E5EA;
+
+    --shadow:
+    0 8px 30px rgba(0,0,0,.08);
+
+    --radius:20px;
+
+}
+
+/* =======================
+   Reset
+======================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    -webkit-text-size-adjust:100%;
+}
+
+body{
+
+    font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "Helvetica Neue",
+    sans-serif;
+
+    background:var(--bg);
+    color:var(--text);
+
+    min-height:100vh;
+
+    padding-bottom:110px;
+
+}
+
+/* =======================
+   Header
+======================= */
+
+.header{
+
+    position:sticky;
+    top:0;
+
+    z-index:100;
+
+    background:
+    rgba(255,255,255,.85);
+
+    backdrop-filter:
+    blur(20px);
+
+    -webkit-backdrop-filter:
+    blur(20px);
+
+    border-bottom:
+    1px solid rgba(0,0,0,.05);
+
+    padding:
+    env(safe-area-inset-top)
+    18px
+    18px
+    18px;
+
+}
+
+.header h1{
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+/* =======================
+   Page
+======================= */
+
+section{
+
+    padding:18px;
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+/* =======================
+   Card
+======================= */
+
+.summaryCard,
+.card{
+
+    background:var(--card);
+
+    border-radius:var(--radius);
+
+    padding:20px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:16px;
+
+}
+
+.summaryCard{
+
+    text-align:center;
+
+}
+
+.summaryTitle{
+
+    color:var(--sub);
+
+    font-size:14px;
+
+    margin-bottom:8px;
+
+}
+
+.summaryValue{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:var(--ios-blue);
+
+}
+
+/* =======================
+   Benefit Card
+======================= */
+
+.benefitCard{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:18px;
+
+    margin-bottom:14px;
+
+    box-shadow:var(--shadow);
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.benefitCard:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.company{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:6px;
+
+}
+
+.benefitName{
+
+    color:var(--sub);
+
+    margin-bottom:10px;
+
+}
+
+.balance{
+
+    color:var(--ios-blue);
+
+    font-size:28px;
+
+    font-weight:700;
+
+}
+
+.expiry{
+
+    margin-top:10px;
+
+    font-size:14px;
+
+    color:var(--ios-red);
+
+    font-weight:600;
+
+}
+
+/* =======================
+   Buttons
+======================= */
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+button:active{
+
+    transform:scale(.98);
+
+}
+
+.primaryBtn{
+
+    width:100%;
+
+    background:var(--ios-blue);
+
+    color:white;
+
+    padding:16px;
+
+    border-radius:16px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    margin-bottom:20px;
+
+}
+
+.primaryBtn:hover{
+
+    opacity:.9;
+
+}
+
+.backBtn{
+
+    background:white;
+
+    border-radius:12px;
+
+    padding:10px 16px;
+
+    margin-bottom:20px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.dangerBtn{
+
+    background:var(--ios-red);
+
+    color:white;
+
+    width:100%;
+
+    padding:16px;
+
+    border-radius:16px;
+
+    margin-top:10px;
+
+}
+
+.secondaryBtn{
+
+    background:#E5E5EA;
+
+    color:black;
+
+}
+
+/* =======================
+   Form
+======================= */
+
+label{
+
+    display:block;
+
+    margin-bottom:16px;
+
+    font-weight:600;
+
+}
+
+input,
+select,
+textarea{
+
+    width:100%;
+
+    margin-top:8px;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    font-size:16px;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    outline:none;
+
+    border-color:var(--ios-blue);
+
+    box-shadow:
+    0 0 0 3px
+    rgba(0,122,255,.15);
+
+}
+
+textarea{
+
+    resize:vertical;
+
+    min-height:120px;
+
+}
+
+/* =======================
+   Detail
+======================= */
+
+#detailContent{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:24px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.detailTitle{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    margin-bottom:8px;
+
+}
+
+.detailBalance{
+
+    font-size:38px;
+
+    font-weight:700;
+
+    color:var(--ios-blue);
+
+}
+
+.historyItem{
+
+    padding:12px 0;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+.historyItem:last-child{
+
+    border-bottom:none;
+
+}
+
+/* =======================
+   Archive
+======================= */
+
+.archiveCard{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:16px;
+
+    margin-bottom:12px;
+
+    opacity:.75;
+
+    box-shadow:var(--shadow);
+
+}
+
+/* =======================
+   Modal
+======================= */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    rgba(0,0,0,.45);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+}
+
+.modalCard{
+
+    width:90%;
+
+    max-width:360px;
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:24px;
+
+    animation:pop .15s ease;
+
+}
+
+.modalCard h3{
+
+    margin-bottom:12px;
+
+}
+
+.modalBtns{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+.modalBtns button{
+
+    flex:1;
+
+    padding:13px;
+
+    border-radius:12px;
+
+}
+
+/* =======================
+   Tab Bar
+======================= */
+
+.tabBar{
+
+    position:fixed;
+
+    left:0;
+
+    right:0;
+
+    bottom:0;
+
+    background:
+    rgba(255,255,255,.92);
+
+    backdrop-filter:
+    blur(20px);
+
+    -webkit-backdrop-filter:
+    blur(20px);
+
+    display:flex;
+
+    justify-content:space-around;
+
+    border-top:
+    1px solid rgba(0,0,0,.08);
+
+    padding-top:8px;
+
+    padding-bottom:
+    calc(
+    8px +
+    env(safe-area-inset-bottom)
+    );
+
+    z-index:500;
+
+}
+
+.tabBar button{
+
+    background:none;
+
+    color:var(--sub);
+
+    font-size:20px;
+
+    min-width:80px;
+
+}
+
+.tabBar button.active{
+
+    color:var(--ios-blue);
+
+    font-weight:700;
+
+}
+
+.tabBar button div{
+
+    font-size:12px;
+
+    margin-top:4px;
+
+}
+
+/* =======================
+   Utility
+======================= */
+
+.textCenter{
+    text-align:center;
+}
+
+.mt10{
+    margin-top:10px;
+}
+
+.mt20{
+    margin-top:20px;
+}
+
+.mb10{
+    margin-bottom:10px;
+}
+
+.mb20{
+    margin-bottom:20px;
+}
+
+.linkButton{
+
+    display:inline-block;
+
+    background:var(--ios-green);
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:12px 16px;
+
+    border-radius:14px;
+
+    margin-top:12px;
+
+}
+
+/* =======================
+   Animation
+======================= */
+
+@keyframes pop{
+
+    from{
+
+        opacity:0;
+        transform:scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:scale(1);
+
+    }
+
+}
+
+/* =======================
+   Dark Mode
+======================= */
+
+@media (prefers-color-scheme: dark){
+
+:root{
+
+    --bg:#000000;
+    --card:#1C1C1E;
+    --text:#FFFFFF;
+    --sub:#98989D;
+    --border:#38383A;
+
+}
+
+.header{
+
+    background:
+    rgba(28,28,30,.85);
+
+}
+
+.summaryCard,
+.card,
+.benefitCard,
+.archiveCard,
+#detailContent,
+.modalCard{
+
+    background:var(--card);
+
+}
+
+input,
+textarea,
+select{
+
+    background:#2C2C2E;
+    color:white;
+
+}
+
+.backBtn{
+
+    background:#2C2C2E;
+    color:white;
+
+}
+
+}
