@@ -116,47 +116,6 @@ section{
    Card
 ======================= */
 
-.summaryCard,
-.card{
-
-    background:var(--card);
-
-    border-radius:var(--radius);
-
-    padding:20px;
-
-    box-shadow:var(--shadow);
-
-    margin-bottom:16px;
-
-}
-
-.summaryCard{
-
-    text-align:center;
-
-}
-
-.summaryTitle{
-
-    color:var(--sub);
-
-    font-size:14px;
-
-    margin-bottom:8px;
-
-}
-
-.summaryValue{
-
-    font-size:34px;
-
-    font-weight:700;
-
-    color:var(--ios-blue);
-
-}
-
 /* =======================
    Benefit Card
 ======================= */
@@ -167,7 +126,7 @@ section{
 
     border-radius:20px;
 
-    padding:18px;
+    padding:10px 14px;
 
     margin-bottom:14px;
 
@@ -187,7 +146,7 @@ section{
 
 .company{
 
-    font-size:20px;
+    font-size:16px;
 
     font-weight:700;
 
@@ -207,7 +166,7 @@ section{
 
     color:var(--ios-blue);
 
-    font-size:28px;
+    font-size:18px;
 
     font-weight:700;
 
@@ -217,7 +176,7 @@ section{
 
     margin-top:10px;
 
-    font-size:14px;
+    font-size:12px;
 
     color:var(--ios-red);
 
@@ -265,6 +224,31 @@ button:active{
 
 }
 
+/* 保存ボタン専用 */
+
+.saveBtn{
+
+    width:100%;
+
+    height:70px;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:white;
+
+    background:#0066FF;
+
+    border:none;
+
+    border-radius:20px;
+
+    margin-top:20px;
+
+}
+
+
 .primaryBtn:hover{
 
     opacity:.9;
@@ -277,7 +261,11 @@ button:active{
 
     border-radius:12px;
 
-    padding:10px 16px;
+    padding:18px 28px;
+
+    font-size:22px;
+
+    font-weight:700;
 
     margin-bottom:20px;
 
@@ -291,13 +279,7 @@ button:active{
 
     color:white;
 
-    width:100%;
-
-    padding:16px;
-
     border-radius:16px;
-
-    margin-top:10px;
 
 }
 
@@ -306,6 +288,36 @@ button:active{
     background:#E5E5EA;
 
     color:black;
+
+}
+
+/* 編集画面用 */
+
+.editButtons{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:20px;
+
+}
+
+.smallBtn{
+
+    flex:1;
+
+    width:auto;
+
+    margin-bottom:0;
+
+    height:50px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    border-radius:12px;
 
 }
 
@@ -657,8 +669,6 @@ textarea{
 
 }
 
-.summaryCard,
-.card,
 .benefitCard,
 .archiveCard,
 #detailContent,
