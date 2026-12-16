@@ -116,6 +116,47 @@ section{
    Card
 ======================= */
 
+.summaryCard,
+.card{
+
+    background:var(--card);
+
+    border-radius:var(--radius);
+
+    padding:20px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:16px;
+
+}
+
+.summaryCard{
+
+    text-align:center;
+
+}
+
+.summaryTitle{
+
+    color:var(--sub);
+
+    font-size:14px;
+
+    margin-bottom:8px;
+
+}
+
+.summaryValue{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:var(--ios-blue);
+
+}
+
 /* =======================
    Benefit Card
 ======================= */
@@ -126,7 +167,7 @@ section{
 
     border-radius:20px;
 
-    padding:10px 14px;
+    padding:10px;
 
     margin-bottom:14px;
 
@@ -166,7 +207,7 @@ section{
 
     color:var(--ios-blue);
 
-    font-size:18px;
+    font-size:20px;
 
     font-weight:700;
 
@@ -174,9 +215,9 @@ section{
 
 .expiry{
 
-    margin-top:10px;
+    margin-top:4px;
 
-    font-size:12px;
+    font-size:14px;
 
     color:var(--ios-red);
 
@@ -224,31 +265,6 @@ button:active{
 
 }
 
-/* 保存ボタン専用 */
-
-.saveBtn{
-
-    width:100%;
-
-    height:70px;
-
-    font-size:24px;
-
-    font-weight:700;
-
-    color:white;
-
-    background:#0066FF;
-
-    border:none;
-
-    border-radius:20px;
-
-    margin-top:20px;
-
-}
-
-
 .primaryBtn:hover{
 
     opacity:.9;
@@ -261,11 +277,11 @@ button:active{
 
     border-radius:12px;
 
-    padding:18px 28px;
+    padding:20px 32px;
 
     font-size:22px;
 
-    font-weight:700;
+    font-weight:bold;
 
     margin-bottom:20px;
 
@@ -279,7 +295,13 @@ button:active{
 
     color:white;
 
+    width:100%;
+
+    padding:16px;
+
     border-radius:16px;
+
+    margin-top:10px;
 
 }
 
@@ -291,34 +313,27 @@ button:active{
 
 }
 
-/* 編集画面用 */
-
 .editButtons{
-
     display:flex;
-
     gap:10px;
+}
 
-    margin-top:20px;
-
+.smallBtn,
+.dangerSmallBtn{
+    flex:1;
+    height:40px;
+    font-size:18px;
+    border-radius:12px;
 }
 
 .smallBtn{
+    background:#007AFF;
+    color:white;
+}
 
-    flex:1;
-
-    width:auto;
-
-    margin-bottom:0;
-
-    height:50px;
-
-    font-size:18px;
-
-    font-weight:600;
-
-    border-radius:12px;
-
+.dangerSmallBtn{
+    background:#FF3B30;
+    color:white;
 }
 
 /* =======================
@@ -669,6 +684,8 @@ textarea{
 
 }
 
+.summaryCard,
+.card,
 .benefitCard,
 .archiveCard,
 #detailContent,
@@ -692,6 +709,17 @@ select{
     background:#2C2C2E;
     color:white;
 
+}
+
+.saveBtn{
+    width:100%;
+    background:#007AFF;
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+    padding:28px;
+    border-radius:18px;
+    margin-top:20px;
 }
 
 }

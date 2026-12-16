@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="ja">
 <head>
 
@@ -40,23 +39,6 @@ content="default">
 <!-- ホーム -->
 
 <section id="homePage">
-
-<div class="summaryCard">
-
-<div class="summaryTitle">
-
-保有優待総額
-
-</div>
-
-<div id="totalAmount"
-class="summaryValue">
-
-¥0
-
-</div>
-
-</div>
 
 <button
 class="primaryBtn"
@@ -100,83 +82,58 @@ class="hidden">
 <h2>優待追加</h2>
 
 <label>
-
 銘柄名
-
 <input
 id="company">
-
 </label>
 
 <label>
-
-優待名
-
+優待内容
 <input
 id="benefitName">
-
 </label>
 
 <label>
-
 管理方式
-
 <select id="type">
-
 <option value="amount">
 金額
 </option>
-
 <option value="count">
 枚数
 </option>
-
 </select>
+</label>
 
+<label id="initialValueLabel">
+金額
+<input id="initialValue" type="number">
 </label>
 
 <label>
-
-初期値
-
-<input
-id="initialValue"
-type="number">
-
-</label>
-
-<label>
-
 利用期限
-
 <input
 id="expiry"
 type="date">
-
 </label>
 
 <label>
-
 公式URL
-
 <input
 id="url">
-
 </label>
 
 <label>
-
 メモ
-
 <textarea
 id="memo">
-
 </textarea>
-
 </label>
 
 <button
 id="saveBenefit">
+
+class="saveBtn">
 
 保存
 
@@ -199,54 +156,72 @@ class="backBtn">
 
 <h2>優待編集</h2>
 
+<label>
+銘柄名
 <input
 id="editCompany">
+</label>
 
+<label>
+優待内容
 <input
 id="editBenefit">
+</label>
 
+<label>
+管理方式
 <select id="editType">
-
 <option value="amount">
 金額
 </option>
-
 <option value="count">
 枚数
 </option>
-
 </select>
+</label>
 
+<label>
+現在残高
 <input
 id="editBalance"
 type="number">
+</label>
 
+<label>
+利用期限
 <input
 id="editExpiry"
 type="date">
+</label>
 
+<label>
+公式URL
 <input
 id="editUrl">
+</label>
 
+<label>
+メモ
 <textarea
 id="editMemo">
-
 </textarea>
+</label>
 
-<button
-id="updateBtn">
+<div class="editButtons">
 
-更新
+    <button
+    id="updateBtn"
+    class="smallBtn">
+    更新
+    </button>
 
-</button>
+    <button
+    id="deleteBtn"
+    class="dangerSmallBtn">
+    削除
+    </button>
 
-<button
-id="deleteBtn"
-class="dangerBtn">
-
-削除
-
-</button>
+</div>
 
 </section>
 

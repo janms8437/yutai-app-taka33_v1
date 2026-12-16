@@ -6,7 +6,7 @@
 const STORAGE_KEY = "yutai_benefits";
 const ARCHIVE_KEY = "yutai_archive";
 
-let benefits = [];
+let benefits = [];benefits.push(item);
 let archive = [];
 let currentBenefitId = null;
 
@@ -192,6 +192,32 @@ function moveCompletedBenefits(){
 }
 
 // =====================================
+// 総額表示
+// =====================================
+
+function calculateTotal(){
+
+    let total = 0;
+
+    benefits.forEach(item => {
+
+        if(
+            item.type === "amount"
+        ){
+
+            total += Number(
+                item.balance || 0
+            );
+
+        }
+
+    });
+
+    return total;
+
+}
+
+// =====================================
 // ホーム
 // =====================================
 
@@ -340,16 +366,23 @@ function addBenefit(){
 
     saveData();
 
-    document.getElementById("company").value = "";
-    document.getElementById("benefitName").value = "";
-    document.getElementById("initialValue").value = "";
-    document.getElementById("expiry").value = "";
-    document.getElementById("url").value = "";
-    document.getElementById("memo").value = "";
-
     renderHome();
 
     showPage("homePage");
+
+    document.getElementById("company").value = "";
+
+    document.getElementById("benefitName").value = "";
+
+    document.getElementById("initialValue").value = "";
+
+    document.getElementById("expiry").value = "";
+
+    document.getElementById("url").value = "";
+
+    document.getElementById("memo").value = "";
+
+    document.getElementById("type").value = "amount";
 
 }
 
@@ -464,6 +497,10 @@ function openDetail(id){
 <hr>
 
 <h3>利用登録</h3>
+
+<p>
+※再登録すると利用数を変更できます
+</p>
 
 <input
     id="usageInput"
@@ -593,41 +630,20 @@ document
     deleteBenefit
 );
 
-document.getElementById("type")
-?.addEventListener(
-    "change",
-    function(){
+document
+.getElementById("type")
+?.addEventListener("change", () => {
 
-        const label =
-        document.getElementById(
-            "valueLabel"
-        );
-     
-   label.textContent =
-        this.value === "amount"
-        ? "金額"
-        : "枚数";
+    const type =
+    document.getElementById("type").value;
 
-    }
-);
-
-document.getElementById("editType")
-?.addEventListener(
-    "change",
-    function(){
-
-        const label =
-        document.getElementById(
-            "editValueLabel"
-        );
-
-        label.textContent =
-        this.value === "amount"
-        ? "金額"
-        : "枚数";
-
-    }
-);
+    document.getElementById(
+        "initialValueLabel"
+    ).childNodes[0].textContent =
+    type === "amount"
+    ? "金額"
+    : "枚数";
+});
 
     if(saveBtn){
 
@@ -694,16 +710,6 @@ function openEditPage(){
     document.getElementById(
         "editType"
     ).value = item.type;
-
-    document.getElementById(
-        "editValueLabel"
-    ).textContent =
-
-    item.type === "amount"
-
-    ? "金額"
-
-    : "枚数";
 
     document.getElementById(
         "editBalance"
