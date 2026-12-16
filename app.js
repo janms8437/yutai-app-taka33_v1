@@ -6,7 +6,7 @@
 const STORAGE_KEY = "yutai_benefits";
 const ARCHIVE_KEY = "yutai_archive";
 
-let benefits = [];benefits.push(item);
+let benefits = [];
 let archive = [];
 let currentBenefitId = null;
 
