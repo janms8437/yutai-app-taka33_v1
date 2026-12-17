@@ -218,6 +218,66 @@ function calculateTotal(){
 }
 
 // =====================================
+// 期限による色分け
+// =====================================
+function expiryColorClass(expiry){
+
+    if(!expiry) return "";
+
+    const parts = String(expiry).split("-").map(Number);
+
+    if(
+        parts.length !== 3 ||
+        parts.some(n => !Number.isInteger(n))
+    ){
+        return "";
+    }
+
+    const [year, month, day] = parts;
+
+    const end = Date.UTC(year, month - 1, day);
+    const date = new Date(end);
+
+    if(
+        date.getUTCFullYear() !== year ||
+        date.getUTCMonth() !== month - 1 ||
+        date.getUTCDate() !== day
+    ){
+        return "";
+    }
+
+    const now = new Date();
+
+    const today = Date.UTC(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()
+    );
+
+    const remain = Math.round(
+        (end - today) / 86400000
+    );
+
+    if(remain < 0){
+        return "";
+    }
+
+    if(remain <= 7){
+        return "expiryRed";
+    }
+
+    if(remain <= 14){
+        return "expiryOrange";
+    }
+
+    if(remain <= 30){
+        return "expiryYellow";
+    }
+
+    return "";
+}
+
+// =====================================
 // ホーム
 // =====================================
 
@@ -239,16 +299,15 @@ function renderHome(){
 
     });
 
-    benefits.forEach(item => {
+benefits.forEach(item => {
+    const card =
+    document.createElement("div");
 
-        const card =
-        document.createElement("div");
+    card.className =
+        "benefitCard " + expiryColorClass(item.expiry);
 
-        card.className =
-            "benefitCard";
-
-        card.onclick = () =>
-            openDetail(item.id);
+    card.onclick = () =>
+        openDetail(item.id);
 
         const remain =
             daysBetween(

@@ -277,7 +277,7 @@ button:active{
 
     border-radius:12px;
 
-    padding:20px 32px;
+    padding:17px 27px;
 
     font-size:22px;
 
@@ -711,15 +711,50 @@ select{
 
 }
 
-.saveBtn{
+}
+
+/* =======================
+   保存ボタン
+======================= */
+#saveBenefit.saveBtn {
+    display:block;
     width:100%;
-    background:#007AFF;
+    min-height:96px;
+    padding:22px 16px;
+    background:#0066CC;
     color:white;
-    font-size:28px;
+    font-size:30px;
     font-weight:bold;
-    padding:28px;
-    border-radius:18px;
+    border:none;
+    border-radius:16px;
     margin-top:20px;
 }
 
+/* =======================
+   期限による色分け
+======================= */
+
+/* 期限30日以内：黄色 */
+.benefitCard.expiryYellow {
+    background:#FFF3B0;
+    border-left:6px solid #E6B800;
 }
+
+/* 期限14日以内：オレンジ */
+.benefitCard.expiryOrange {
+    background:#FFE0B2;
+    border-left:6px solid #F57C00;
+}
+
+/* 期限7日以内：赤 */
+.benefitCard.expiryRed {
+    background:#FFCDD2;
+    border-left:6px solid #E53935;
+}
+
+
+
+
+
+
+
