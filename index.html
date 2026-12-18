@@ -132,7 +132,7 @@ id="memo">
 
 <button
 id="saveBenefit"
-class="saveBtn"
+class="primaryBtn"
 type="button">
 保存
 </button>
@@ -360,6 +360,26 @@ class="dangerBtn">
 
 </div>
 
+</div>
+
+
+<!-- アプリ専用パスコードによる画面ロック。iPhone本体のパスコードではありません。 -->
+<div id="appLock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lockCard">
+    <h2 id="lockTitle">優待マネージャーのロック</h2>
+    <p id="lockHelp">アプリ専用のパスコードを登録してください。</p>
+    <form id="lockForm" autocomplete="off">
+      <label>アプリ専用パスコード
+        <input id="lockPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" required>
+      </label>
+      <label id="lockConfirmLabel">確認用パスコード
+        <input id="lockConfirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">
+      </label>
+      <button class="primaryBtn" type="submit" id="lockSubmit">登録する</button>
+      <p id="lockError" role="alert" aria-live="polite"></p>
+    </form>
+    <p class="lockNote">※ iPhone本体のパスコードやFace IDとの連携ではありません。登録データを暗号化する機能もありません。</p>
+  </div>
 </div>
 
 <script src="app.js"></script>

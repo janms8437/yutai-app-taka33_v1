@@ -30,6 +30,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     checkExpiryNotifications();
 
+    initAppLock();
+
 });
 
 // =====================================
@@ -77,15 +79,28 @@ function todayString(){
 }
 
 function daysBetween(date){
+    const parts = String(date).split("-").map(Number);
 
+    if(
+        parts.length !== 3 ||
+        parts.some(n => !Number.isInteger(n))
+    ){
+        return 0;
+    }
+
+    const [year, month, day] = parts;
+    const target = Date.UTC(year, month - 1, day);
     const now = new Date();
 
-    const target = new Date(date);
-
-    return Math.ceil(
-        (target - now) / 86400000
+    const today = Date.UTC(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()
     );
 
+    return Math.round(
+        (target - today) / 86400000
+    );
 }
 
 // =====================================
@@ -1591,3 +1606,111 @@ document
     "click",
     enableNotification
 );
+
+// =====================================
+// 簡易画面ロック: アプリ専用PIN、無操作10分
+// 注意: localStorageの優待データは暗号化されません。
+// =====================================
+const APP_LOCK_KEY = "yutai_app_pin_v1";
+const APP_IDLE_MS = 10 * 60 * 1000;
+let appUnlocked = false;
+let appLastActivity = Date.now();
+let appLockBusy = false;
+
+function lockApp() {
+    appUnlocked = false;
+    document.body.classList.add("app-locked");
+    document.getElementById("appLock").classList.remove("hidden");
+    document.getElementById("lockPin").value = "";
+    document.getElementById("lockConfirm").value = "";
+    document.getElementById("lockError").textContent = "";
+    const firstSetup = !localStorage.getItem(APP_LOCK_KEY);
+    document.getElementById("lockTitle").textContent = firstSetup ? "パスコードの初期登録" : "アプリのロック解除";
+    document.getElementById("lockHelp").textContent = firstSetup
+        ? "iPhoneのロック番号ではなく、このアプリ専用の数字6〜8桁を登録してください。忘れると解除できません。"
+        : "アプリ専用パスコードを入力してください。";
+    document.getElementById("lockConfirmLabel").classList.toggle("hidden", !firstSetup);
+    document.getElementById("lockSubmit").textContent = firstSetup ? "登録する" : "ロック解除";
+}
+
+function unlockApp() {
+    appUnlocked = true;
+    appLastActivity = Date.now();
+    document.getElementById("appLock").classList.add("hidden");
+    document.body.classList.remove("app-locked");
+}
+
+function pinToBytes(pin, salt) {
+    return new TextEncoder().encode(pin + ":" + salt);
+}
+
+async function derivePin(pin, salt) {
+    const keyMaterial = await crypto.subtle.importKey("raw", pinToBytes(pin, ""), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({
+        name: "PBKDF2", salt: Uint8Array.from(salt.match(/.{2}/g).map(x => parseInt(x, 16))),
+        iterations: 200000, hash: "SHA-256"
+    }, keyMaterial, 256);
+    return Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function initAppLock() {
+    lockApp();
+    const form = document.getElementById("lockForm");
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (appLockBusy) return;
+        const pin = document.getElementById("lockPin").value;
+        const error = document.getElementById("lockError");
+        if (!/^[0-9]{6,8}$/.test(pin)) {
+            error.textContent = "数字6〜8桁で入力してください。";
+            return;
+        }
+        if (!crypto.subtle) {
+            error.textContent = "この接続環境では利用できません。HTTPSで開いてください。";
+            return;
+        }
+        appLockBusy = true;
+        try {
+            const stored = localStorage.getItem(APP_LOCK_KEY);
+            if (!stored) {
+                if (pin !== document.getElementById("lockConfirm").value) {
+                    error.textContent = "確認用パスコードが一致しません。";
+                    return;
+                }
+                const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+                const hash = await derivePin(pin, salt);
+                localStorage.setItem(APP_LOCK_KEY, JSON.stringify({salt, hash}));
+                unlockApp();
+            } else {
+                const saved = JSON.parse(stored);
+                const hash = await derivePin(pin, saved.salt);
+                if (hash === saved.hash) unlockApp();
+                else {
+                    error.textContent = "パスコードが違います。";
+                    document.getElementById("lockPin").value = "";
+                }
+            }
+        } catch (err) {
+            console.error("ロック処理エラー", err);
+            error.textContent = "認証処理ができませんでした。";
+        } finally {
+            appLockBusy = false;
+        }
+    });
+    for (const name of ["pointerdown", "keydown", "touchstart", "scroll", "input"]) {
+        document.addEventListener(name, () => {
+            if (!appUnlocked) return;
+            if (Date.now() - appLastActivity >= APP_IDLE_MS) lockApp();
+            else appLastActivity = Date.now();
+        }, {passive: true, capture: true});
+    }
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && appUnlocked && Date.now() - appLastActivity >= APP_IDLE_MS) lockApp();
+    });
+    window.addEventListener("pageshow", () => {
+        if (appUnlocked && Date.now() - appLastActivity >= APP_IDLE_MS) lockApp();
+    });
+    window.setInterval(() => {
+        if (appUnlocked && Date.now() - appLastActivity >= APP_IDLE_MS) lockApp();
+    }, 10000);
+}
