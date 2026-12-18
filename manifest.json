@@ -1,12 +1,12 @@
 {
   "name": "優待マネージャー",
   "short_name": "優待",
-  "description": "株主優待の残高・期限管理アプリ",
+  "description": "株主優待の残高・期限管理アプリ"
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F2F2F7",
   "theme_color": "#007AFF",
-  "orientation": "portrait",
+  "orientation": "portrait"
   "icons": [
     {
       "src": "icons/icon-192.png",

@@ -1,4 +1,4 @@
-const CACHE_NAME = "yutai-v2";
+const CACHE_NAME = "yutai-v1.1";
 
 const urlsToCache = [
     "./",
@@ -36,12 +36,4 @@ self.addEventListener("fetch", event => {
 
     );
 
-});
-// 新版インストール時に旧キャッシュを削除
-self.addEventListener("activate", event => {
-    event.waitUntil((async () => {
-        const names = await caches.keys();
-        await Promise.all(names.filter(name => name.startsWith("yutai-") && name !== CACHE_NAME).map(name => caches.delete(name)));
-        await self.clients.claim();
-    })());
 });
